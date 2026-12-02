@@ -12,6 +12,16 @@ export class AppConfigDto {
   })
   downloadURL: string;
 
+  @ApiProperty({ example: false })
+  maintenanceMode: boolean;
+
+  @ApiProperty({
+    example: 'We are performing scheduled maintenance. Please try again later.',
+    nullable: true,
+    type: String,
+  })
+  maintenanceMessage: string | null;
+
   @ApiProperty({ example: '2026-06-09T00:00:00.000Z' })
   createdAt: Date;
 

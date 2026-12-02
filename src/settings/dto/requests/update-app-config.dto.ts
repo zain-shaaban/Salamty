@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsOptional, IsString } from 'class-validator';
 
 export class UpdateAppConfigDto {
   @ApiPropertyOptional({ example: '1.2.0' })
@@ -18,4 +18,17 @@ export class UpdateAppConfigDto {
   @IsOptional()
   @IsString()
   downloadURL?: string;
+
+  @ApiPropertyOptional({ example: true })
+  @IsOptional()
+  @IsBoolean()
+  maintenanceMode?: boolean;
+
+  @ApiPropertyOptional({
+    example: 'We are performing scheduled maintenance. Please try again later.',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsString()
+  maintenanceMessage?: string | null;
 }

@@ -7,6 +7,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import type { Namespace, Socket } from 'socket.io';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { SettingsService } from '../../settings/settings.service.js';
 import { GroupEvent } from '../constants/realtime-events.const.js';
 import { getHandshakeToken } from '../utils/handshake.util.js';
 import { resolveCorsOrigins } from '../utils/cors.util.js';
@@ -32,9 +33,16 @@ export class GroupEventsGateway
   constructor(
     private readonly jwt: JwtService,
     private readonly prisma: PrismaService,
+    private readonly settings: SettingsService,
   ) {}
 
   async handleConnection(client: Socket): Promise<void> {
+    const { maintenanceMode } = await this.settings.getMaintenanceState();
+    if (maintenanceMode) {
+      client.disconnect();
+      return;
+    }
+
     const token = getHandshakeToken(client);
     if (!token) {
       client.disconnect();

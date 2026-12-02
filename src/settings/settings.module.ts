@@ -8,5 +8,6 @@ import { SettingsController } from './controllers/settings.controller.js';
   imports: [PrismaModule],
   controllers: [SettingsController, AdminSettingsController],
   providers: [SettingsService],
+  exports: [SettingsService],
 })
 export class SettingsModule {}

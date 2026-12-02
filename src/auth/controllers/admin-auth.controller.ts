@@ -8,6 +8,7 @@ import {
 } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Public } from '../../common/decorators/public.decorator.js';
+import { SkipMaintenance } from '../../common/decorators/skip-maintenance.decorator.js';
 import { AuthService } from '../services/auth.service.js';
 import { AdminLoginDto } from '../dto/requests/admin-login.dto.js';
 import { ForgotPasswordDto } from '../dto/requests/forgot-password.dto.js';
@@ -23,6 +24,7 @@ import { ApiErrorResponseDto } from '../../common/dto/responses/api-error-respon
 
 @ApiTags('Admin Auth')
 @Public()
+@SkipMaintenance()
 @Throttle({ default: { limit: 10, ttl: 60_000 } })
 @Controller('admin/auth')
 export class AdminAuthController {

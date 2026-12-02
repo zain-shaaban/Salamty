@@ -17,6 +17,7 @@ import { RealtimeModule } from './realtime/realtime.module.js';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { WsSafeThrottlerGuard } from './common/guards/ws-safe-throttler.guard.js';
+import { MaintenanceGuard } from './common/guards/maintenance.guard.js';
 
 @Module({
   imports: [
@@ -61,6 +62,10 @@ import { WsSafeThrottlerGuard } from './common/guards/ws-safe-throttler.guard.js
     {
       provide: APP_GUARD,
       useClass: RolesGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: MaintenanceGuard,
     },
   ],
 })

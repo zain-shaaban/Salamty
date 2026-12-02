@@ -11,6 +11,7 @@ import {
 } from '@nestjs/websockets';
 import type { Server, Socket } from 'socket.io';
 import { LiveSessionService } from '../services/live-session.service.js';
+import { SettingsService } from '../../settings/settings.service.js';
 import { RealtimeEvent } from '../constants/realtime-events.const.js';
 import {
   parseExtendTrip,
@@ -34,7 +35,10 @@ export class TrackingGateway
   @WebSocketServer()
   private server!: Server;
 
-  constructor(private readonly liveSession: LiveSessionService) {}
+  constructor(
+    private readonly liveSession: LiveSessionService,
+    private readonly settings: SettingsService,
+  ) {}
 
   afterInit(server: Server): void {
     this.liveSession.setServer(server);
@@ -42,6 +46,9 @@ export class TrackingGateway
 
   async handleConnection(client: Socket): Promise<void> {
     try {
+      const { maintenanceMode } = await this.settings.getMaintenanceState();
+      if (maintenanceMode) throw new Error('Maintenance mode is enabled');
+
       const { userId, groupId } =
         await this.liveSession.handleConnection(client);
       client.data = { userId, groupId } satisfies SocketState;
